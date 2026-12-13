@@ -56,7 +56,7 @@ vercel --prod
 **실시간 차트 (TradingView)**
 
 - 일지 화면 요약 바로 아래에 **실시간 차트** 패널이 기본으로 펼쳐집니다(헤더의 `접기/펼치기` 한 번으로 접고 펴며, 상태는 기억됩니다).
-- TradingView 공식 Advanced Chart(`tv.js`)를 다크 테마·한글(`locale: kr`)·서울 시간대(`Asia/Seoul`)로 띄웁니다. 데스크톱은 높이 430px에 사이드 툴바를 보여주고, 모바일은 340px에 툴바를 접어 화면을 아낍니다.
+- TradingView 공식 Advanced Chart(`tv.js`)를 다크 테마·한글(`locale: kr`)·서울 시간대(`Asia/Seoul`)로 띄웁니다. **기본 지표는 MA(단순이동평균) 200** 한 줄입니다(`studies` + `studies_overrides: { "moving average.length": 200 }`). **그리기 툴바는 데스크톱·모바일 모두 표시**되어(`hide_side_toolbar: false`) 폰에서도 추세선·수평 지지/저항선을 바로 그릴 수 있고, `side_toolbar_in_fullscreen_mode`로 전체 화면에서도 툴바가 남습니다. 높이는 데스크톱 430px·모바일 340px.
 - 헤더의 빠른 종목 칩 `BTCUSDT` `ETHUSDT` `SOLUSDT` `XRPUSDT` `SOXX` `SOXL` `SOXS`, 또는 직접 입력칸에 아무 티커나 넣고 `차트 열기`(Enter).
 - 종목 매핑: 코인은 비트겟 무기한 `BITGET:<SYMBOL>.P`(예: `BTC`·`ETH`·`XRP` → `BITGET:ETHUSDT.P`), `SOXX` → `NASDAQ:SOXX`, `SOXL` → `AMEX:SOXL`, `SOXS` → `AMEX:SOXS`. `BITGET:BTCUSDT.P`·`BINANCE:BTCUSDT`처럼 거래소까지 적으면 그대로 씁니다. 헤더에 실제로 넣은 티커가 표시됩니다.
 - **종목 연동**: 기록을 새로 쓰거나 수정할 때(모달의 종목), 기록 카드의 `차트` 버튼을 누를 때 차트 종목이 같이 바뀝니다. 차트 버튼은 접힌 패널도 펼칩니다.
@@ -122,8 +122,8 @@ vercel --prod
 ## 검증
 
 ```bash
-python3 tests/run_tests.py     # 동작 검증 357개
-python3 tests/static_check.py  # 구문·중복 ID·label·CSS 클래스·기능 요소 정적 검사 325개
+python3 tests/run_tests.py     # 동작 검증 366개
+python3 tests/static_check.py  # 구문·중복 ID·label·CSS 클래스·기능 요소 정적 검사 331개
 ```
 
-`index.html`의 스크립트를 테스트용 초소형 DOM 위에서 실제로 실행해 357개 항목을 확인합니다 — 계산 결과, **일지 우선 화면(계산기 탭 없음·설정 블록)**, **비트겟 마진율(진입 마진율 5·10·20·50·100배·100% 청산가 $·개시마진·MMR·청산 거리·시드 대비)**, **일지 모달 실시간 계산(포지션 규모·청산가·SL/TP 손익·손익비·가격↔% 양방향·자동/수동 청산가·SL 경고)**, **갑작스런 종료(체크·이유 칩·메모 저장, 카드 표시, 수정 prefill, CSV/JSON·복원 유지)**, **트레이딩뷰 차트(기본 펼침·접기 상태 저장, 7개 빠른 종목, `tvSymbol` 매핑 BITGET .P·NASDAQ·AMEX, 직접 입력 티커, 위젯 옵션 다크·kr·Asia/Seoul·높이·툴바, 오프라인 안내·다시 시도·위젯 예외 처리, 모달·카드 종목 연동)**, 이미지 붙여넣기/드래그/선택·canvas 압축(1200px·0.75)·4장 제한·썸네일 삭제, 라이트박스 이동/ESC, 저장 공간 부족 안내, 근거 칸 추가/삭제, 프리셋 영구 저장·이 매매만, 저장된 근거의 카드 표시, 수정 모달 prefill, CSV/JSON 필드(이미지 포함), JSON 복원(프리셋·이미지 포함), 예전 형식 기록 호환, 청산·삭제·ESC 등. `quickjs` 파이썬 패키지가 필요합니다(`pip install quickjs`).
+`index.html`의 스크립트를 테스트용 초소형 DOM 위에서 실제로 실행해 366개 항목을 확인합니다 — 계산 결과, **일지 우선 화면(계산기 탭 없음·설정 블록)**, **비트겟 마진율(진입 마진율 5·10·20·50·100배·100% 청산가 $·개시마진·MMR·청산 거리·시드 대비)**, **일지 모달 실시간 계산(포지션 규모·청산가·SL/TP 손익·손익비·가격↔% 양방향·자동/수동 청산가·SL 경고)**, **갑작스런 종료(체크·이유 칩·메모 저장, 카드 표시, 수정 prefill, CSV/JSON·복원 유지)**, **트레이딩뷰 차트(기본 펼침·접기 상태 저장, 7개 빠른 종목, `tvSymbol` 매핑 BITGET .P·NASDAQ·AMEX, 직접 입력 티커, 위젯 옵션 다크·kr·Asia/Seoul·높이·툴바·**기본 지표 MA 200(studies·studies_overrides)·모바일도 툴바 표시**, 오프라인 안내·다시 시도·위젯 예외 처리, 모달·카드 종목 연동)**, 이미지 붙여넣기/드래그/선택·canvas 압축(1200px·0.75)·4장 제한·썸네일 삭제, 라이트박스 이동/ESC, 저장 공간 부족 안내, 근거 칸 추가/삭제, 프리셋 영구 저장·이 매매만, 저장된 근거의 카드 표시, 수정 모달 prefill, CSV/JSON 필드(이미지 포함), JSON 복원(프리셋·이미지 포함), 예전 형식 기록 호환, 청산·삭제·ESC 등. `quickjs` 파이썬 패키지가 필요합니다(`pip install quickjs`).

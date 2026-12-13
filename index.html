@@ -881,7 +881,7 @@
           <div class="tv-widget" id="tvWidget"></div>
           <div class="tv-note" id="tvNote" hidden></div>
         </div>
-        <div class="tv-hint" id="tvHint">코인은 비트겟 무기한(BITGET:BTCUSDT.P), SOXX · SOXL · SOXS는 미국 거래소 티커로 붙습니다. 다른 종목은 거래소까지 넣어 주세요(예: NASDAQ:AAPL).</div>
+        <div class="tv-hint" id="tvHint">코인은 비트겟 무기한(BITGET:BTCUSDT.P), SOXX · SOXL · SOXS는 미국 거래소 티커로 붙습니다. 다른 종목은 거래소까지 넣어 주세요(예: NASDAQ:AAPL). 기본 지표는 MA 200이고, 왼쪽 그리기 툴바(폰은 전체 화면에서도)에서 추세선·수평선을 그릴 수 있습니다.</div>
       </div>
     </section>
 
@@ -1866,9 +1866,14 @@
       allow_symbol_change: true,
       withdateranges: true,
       save_image: false,
-      hide_side_toolbar: !tvDesktop(),
+      // 손그림(추세선·수평 지지선)을 폰에서도 그릴 수 있게 사이드 툴바를 항상 켠다
+      hide_side_toolbar: false,
+      // 위젯 전체 화면에서도 툴바를 유지 — 좁은 화면은 전체 화면이 사실상 유일한 작업 공간
+      enabled_features: ['side_toolbar_in_fullscreen_mode'],
       details: false,
-      studies: [],
+      // 기본 지표: MA 200 한 줄 (studies = 지표, studies_overrides = 그 지표 설정값)
+      studies: [{ id: 'MASimple@tv-basicstudies', inputs: { length: 200 } }],
+      studies_overrides: { 'moving average.length': 200 },
       width: '100%',
       height: tvDesktop() ? 430 : 340,
       autosize: false
