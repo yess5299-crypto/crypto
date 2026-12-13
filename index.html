@@ -1961,7 +1961,7 @@
 
   /* ============ app state ============ */
   var S = { dir: 'long', filterStatus: 'all', filterDir: 'all', closingId: null, editId: null, modalDir: 'long', modalLiqManual: false, feeMode: 'taker', modalImages: [], lightbox: null,
-    view: 'journal', scenFilter: 'all', scenEditId: null, scenStance: 'wait', scenImages: [], scenForm: false };
+    view: 'journal', scenFilter: 'all', scenEditId: null, scenStance: 'wait', scenImages: [], scenForm: false, scenPrefill: false };
   var P = { pending: null };
   var toastTimer = null;
 
@@ -2610,6 +2610,7 @@
 
   function openModal(id){
     S.editId = id || null;
+    S.scenPrefill = false;
     var t = id ? findTrade(id) : null;
     $('mTitle').textContent = t ? '기록 수정' : '새 기록';
     $('mDelete').hidden = !t;
@@ -2754,6 +2755,12 @@
     tvApplySymbol(t.symbol);
     closeModal();
     renderJournal();
+    if(S.scenPrefill){
+      S.scenPrefill = false;
+      setView('journal', true);
+      toast('시나리오 가격대로 매매 기록을 저장했습니다');
+      return;
+    }
     toast(prev ? '기록을 수정했습니다' : '기록을 저장했습니다');
   }
 
@@ -3044,6 +3051,7 @@
   /* 시나리오 카드 → 매매일지 작성: 종목·방향·진입/SL/TP를 그대로 채운다 */
   function prefillTradeFromScenario(sc){
     openModal(null);
+    S.scenPrefill = true;
     $('mSymbol').value = sc.symbol;
     setModalDir(scenDir(sc));
     $('mEntry').value = sc.entry > 0 ? String(sc.entry) : '';
