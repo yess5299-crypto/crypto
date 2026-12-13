@@ -141,7 +141,8 @@
   @media (min-width:980px){
     .cols{ display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:14px; align-items:start; }
     .out{ margin-top:0; }
-    .seg{ flex:0 0 300px; }
+    .seg{ flex:0 0 350px; }
+    .seg-btn{ font-size:13px; }
     .card{ padding:16px; }
   }
 
@@ -810,7 +811,11 @@
 
   /* ---------- 시나리오 일지 ---------- */
   .sc-list{ display:grid; gap:9px; }
-  .sc-foot{ grid-template-columns:1fr 1fr; }
+  @media (min-width:780px){
+    .sc-list{ grid-template-columns:1fr 1fr; align-items:start; }
+    .sc-day{ grid-column:1 / -1; }
+  }
+  .sc-foot{ grid-template-columns:1fr 1fr; max-width:520px; }
   .sc-day{ display:flex; align-items:center; gap:7px; margin:13px 2px 2px; }
   .sc-day:first-child{ margin-top:3px; }
   .sc-day b{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; }
@@ -1350,7 +1355,7 @@
       <div class="thumbs" id="scThumbGrid"></div>
     </div>
 
-    <div class="field">
+    <div class="field" style="margin-top:14px">
       <label for="scReview">사후 복기 메모 <em>선택</em></label>
       <textarea id="scReview" style="min-height:74px" placeholder="실제로 어떻게 흘러갔는지 — 맞았는지, 왜 틀렸는지"></textarea>
     </div>
