@@ -141,7 +141,7 @@
   @media (min-width:980px){
     .cols{ display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:14px; align-items:start; }
     .out{ margin-top:0; }
-    .seg{ flex:0 0 250px; }
+    .seg{ flex:0 0 300px; }
     .card{ padding:16px; }
   }
 
@@ -803,6 +803,49 @@
   @media (max-width:600px){
     .inp, select, textarea, .inp.mono, .symin, .lev-in, .lvl-in .inp, .closebar .inp{ font-size:16px; }
   }
+
+  /* ---------- 화면 탭 (매매일지 · 시나리오 일지) ---------- */
+  .seg-btn{ white-space:nowrap; }
+  .seg-ind.right{ transform:translateX(calc(100% + 2px)); }
+
+  /* ---------- 시나리오 일지 ---------- */
+  .sc-list{ display:grid; gap:9px; }
+  .sc-foot{ grid-template-columns:1fr 1fr; }
+  .sc-day{ display:flex; align-items:center; gap:7px; margin:13px 2px 2px; }
+  .sc-day:first-child{ margin-top:3px; }
+  .sc-day b{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; }
+  .sc-day span{ font-size:10.5px; font-weight:700; color:var(--faint); }
+  .sc-day em{ font-style:normal; margin-left:auto; font-family:var(--mono); font-size:10px; font-weight:700; color:var(--faint); letter-spacing:-.01em; }
+  .sc-today{ font-style:normal; font-size:9px; font-weight:800; color:var(--long); background:var(--long-soft); border:1px solid var(--long-line); border-radius:999px; padding:1.5px 6px; letter-spacing:.02em; }
+  .sc-card{ position:relative; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:11px 12px 11px 15px; overflow:hidden; }
+  .sc-card::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--bar, var(--line-2)); }
+  .sc-card.wait{ --bar:var(--line-2); }
+  .sc-card.long{ --bar:var(--long); }
+  .sc-card.short{ --bar:var(--short); }
+  .sc-card.entered{ --bar:var(--amber); }
+  .sc-head{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .sc-sym{ font-family:var(--mono); font-size:13.5px; font-weight:700; letter-spacing:-.02em; }
+  .sc-time{ margin-left:auto; font-family:var(--mono); font-size:9.5px; color:var(--faint); letter-spacing:-.01em; }
+  .stbadge{ font-size:9.5px; font-weight:800; letter-spacing:.01em; padding:3px 8px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); white-space:nowrap; }
+  .stbadge.wait{ color:var(--muted); background:var(--surface-3); border-color:var(--line-2); }
+  .stbadge.long{ color:var(--long); background:var(--long-soft); border-color:var(--long-line); }
+  .stbadge.short{ color:var(--short); background:var(--short-soft); border-color:var(--short-line); }
+  .stbadge.entered{ color:var(--amber); background:var(--amber-soft); border-color:var(--amber-line); }
+  .sc-grid{ margin-top:9px; }
+  .sc-review{ margin-top:8px; padding:7px 9px; border:1px solid var(--line); border-left:3px solid var(--long-line); border-radius:9px; background:var(--surface-2); }
+  .sc-review > span{ display:block; font-size:9px; font-weight:800; color:var(--faint); letter-spacing:.03em; margin-bottom:2px; }
+  .sc-review > div{ font-size:11.5px; color:var(--muted); line-height:1.55; white-space:pre-wrap; word-break:break-word; }
+  .stance-grid{ display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+  .stance-btn{ cursor:pointer; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); border-radius:10px; padding:9px 6px; font-size:11.5px; font-weight:800; letter-spacing:-.01em; text-align:center; transition:background .15s, border-color .15s, color .15s; }
+  .stance-btn:hover{ border-color:var(--line-2); }
+  .stance-btn.on{ color:var(--text); background:var(--surface-3); border-color:var(--line-2); }
+  .stance-btn.on[data-stance="long"]{ color:var(--long); background:var(--long-soft); border-color:var(--long-line); }
+  .stance-btn.on[data-stance="short"]{ color:var(--short); background:var(--short-soft); border-color:var(--short-line); }
+  .stance-btn.on[data-stance="entered"]{ color:var(--amber); background:var(--amber-soft); border-color:var(--amber-line); }
+  .sc-levels{ grid-template-columns:1fr; }
+  @media (min-width:520px){ .sc-levels{ grid-template-columns:repeat(3,1fr); } }
+  #scSymChips{ margin-bottom:6px; }
+
   @media print{
     body{ background:#fff; padding:0; }
     header .seg, .save, .foot, .toolbar, .t-acts, .pagefoot, .tvchart{ display:none !important; }
@@ -827,6 +870,11 @@
       </div>
     </div>
     <div class="hstat"><span>진행중</span><b class="badge" id="openBadge">0</b></div>
+    <div class="seg" id="viewSeg" role="tablist" aria-label="화면 전환">
+      <span class="seg-ind" id="segInd" aria-hidden="true"></span>
+      <button class="seg-btn on" id="tabJournal" type="button" role="tab" aria-selected="true" aria-controls="panel-journal" data-view="journal">📒 매매일지 <b class="badge" id="tradeBadge">0</b></button>
+      <button class="seg-btn" id="tabScenario" type="button" role="tab" aria-selected="false" aria-controls="panel-scenario" data-view="scenario">🧭 시나리오 일지 <b class="badge" id="scenBadge">0</b></button>
+    </div>
   </header>
 
   <!-- ================= JOURNAL ================= -->
@@ -969,6 +1017,47 @@
         </dl>
       </div>
     </details>
+  </main>
+
+  <!-- ================= SCENARIO JOURNAL ================= -->
+  <main id="panel-scenario" hidden>
+    <section class="card summary" aria-label="시나리오 요약">
+      <div class="sum-grid">
+        <div class="sum">
+          <span>오늘 시나리오</span>
+          <b class="mono" id="scToday">0<small>건</small></b>
+        </div>
+        <div class="sum">
+          <span>최근 7일</span>
+          <b class="mono" id="scWeek">0<small>건</small></b>
+        </div>
+        <div class="sum">
+          <span>스탠스</span>
+          <div class="counts" id="scCounts"><i>관망<b>0</b></i><i class="w">롱<b>0</b></i><i class="l">숏<b>0</b></i><i>진입<b>0</b></i></div>
+        </div>
+        <div class="sum">
+          <span>복기 남김</span>
+          <b class="mono" id="scReviewCount">0<small>/0</small></b>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="fgroup" id="scStanceFilter" role="group" aria-label="스탠스 필터">
+        <button data-stance="all" class="on" type="button">전체</button>
+        <button data-stance="wait" type="button">관망</button>
+        <button data-stance="long" type="button">롱</button>
+        <button data-stance="short" type="button">숏</button>
+        <button data-stance="entered" type="button">진입함</button>
+      </div>
+    </div>
+
+    <div class="sc-list" id="scList"></div>
+
+    <div class="foot sc-foot">
+      <button class="b primaryy" id="scAddBtn" type="button">+ 시나리오 작성</button>
+      <button class="b" id="scJsonBtn" type="button">JSON 백업</button>
+    </div>
   </main>
 
   <p class="pagefoot"><b>기록은 이 브라우저에만 저장됩니다.</b> 기기를 바꾸거나 브라우저 데이터를 지우면 사라지니, 가끔 JSON 백업을 받아 두세요.</p>
@@ -1183,6 +1272,94 @@
       <span class="grow"></span>
       <button class="b ghost" id="mCancel" type="button">취소</button>
       <button class="b primary" id="mSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SCENARIO MODAL ================= -->
+<div class="modal" id="scModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="scTitle">
+    <div class="sheet-head">
+      <b id="scTitle">새 시나리오</b>
+      <button class="x" id="scClose" type="button" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="field">
+      <label for="scDate">날짜</label>
+      <input id="scDate" class="inp mono" type="date" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label>스탠스 / 상태</label>
+      <div class="stance-grid" id="scStances" role="group" aria-label="스탠스 선택">
+        <button class="stance-btn on" data-stance="wait" type="button">관망 · 대기</button>
+        <button class="stance-btn" data-stance="long" type="button">롱 시나리오</button>
+        <button class="stance-btn" data-stance="short" type="button">숏 시나리오</button>
+        <button class="stance-btn" data-stance="entered" type="button">진입함</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="scSymbol">종목</label>
+      <div class="chips" id="scSymChips" role="group" aria-label="종목 빠른 선택">
+        <button class="chip on" type="button" data-sym="BTCUSDT">BTCUSDT</button>
+        <button class="chip" type="button" data-sym="ETHUSDT">ETHUSDT</button>
+        <button class="chip" type="button" data-sym="SOXX">SOXX</button>
+        <button class="chip" type="button" data-sym="SOXL">SOXL</button>
+        <button class="chip" type="button" data-sym="SOXS">SOXS</button>
+      </div>
+      <input id="scSymbol" class="inp mono" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="32" placeholder="BTCUSDT · 직접 입력">
+    </div>
+
+    <div class="levels sc-levels">
+      <div class="lvl">
+        <div class="lvl-top"><span class="lvl-name">관심 진입가</span><small>ENTRY</small></div>
+        <div class="lvl-in">
+          <input id="scEntry" class="inp mono" type="text" inputmode="decimal" autocomplete="off" placeholder="가격" aria-label="관심 진입가">
+          <span class="unit">$</span>
+        </div>
+      </div>
+      <div class="lvl sl">
+        <div class="lvl-top"><span class="lvl-name">무효화 / 손절</span><small>STOP</small></div>
+        <div class="lvl-in">
+          <input id="scSl" class="inp mono" type="text" inputmode="decimal" autocomplete="off" placeholder="가격" aria-label="무효화 손절 가격">
+          <span class="unit">$</span>
+        </div>
+      </div>
+      <div class="lvl tp">
+        <div class="lvl-top"><span class="lvl-name">목표가</span><small>TARGET</small></div>
+        <div class="lvl-in">
+          <input id="scTp" class="inp mono" type="text" inputmode="decimal" autocomplete="off" placeholder="가격" aria-label="목표가">
+          <span class="unit">$</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:12px">
+      <label for="scMemo">시나리오 메모</label>
+      <textarea id="scMemo" style="min-height:92px" placeholder="시장 상황, 진입 트리거, 왜 기다리는지"></textarea>
+    </div>
+
+    <div class="msect" id="scImgSect">
+      <div class="msect-head"><b>차트 이미지</b><span id="scImgCount">0 / 4</span></div>
+      <div class="pastezone" id="scPasteZone" tabindex="0" role="button" aria-label="차트 이미지 붙여넣기 또는 파일 선택">
+        <div class="pz-main">클릭해서 선택 · 드래그 · Ctrl+V 붙여넣기</div>
+        <div class="pz-sub">모바일은 사진첩에서 바로 고를 수 있습니다 · 최대 4장 자동 압축</div>
+      </div>
+      <input type="file" id="scImgInput" accept="image/*" multiple hidden>
+      <div class="thumbs" id="scThumbGrid"></div>
+    </div>
+
+    <div class="field">
+      <label for="scReview">사후 복기 메모 <em>선택</em></label>
+      <textarea id="scReview" style="min-height:74px" placeholder="실제로 어떻게 흘러갔는지 — 맞았는지, 왜 틀렸는지"></textarea>
+    </div>
+
+    <div class="sheet-foot">
+      <button class="b danger" id="scDelete" type="button" hidden>삭제</button>
+      <span class="grow"></span>
+      <button class="b ghost" id="scCancel" type="button">취소</button>
+      <button class="b primary" id="scSave" type="button">저장</button>
     </div>
   </div>
 </div>
@@ -1656,10 +1833,19 @@
     }catch(e){ cb(null); }
   }
 
+  /* 지금 열려 있는 모달의 이미지 칸을 고른다 — 매매일지 모달과 시나리오 모달이 같은 함수를 쓴다 */
+  function imageTarget(){
+    if(S.scenForm){
+      return { list: S.scenImages, grid: 'scThumbGrid', count: 'scImgCount', zone: 'scPasteZone', attr: 'data-sc-img-del' };
+    }
+    return { list: S.modalImages, grid: 'thumbGrid', count: 'imgCount', zone: 'pasteZone', attr: 'data-img-del' };
+  }
+
   function addImageFiles(list){
+    var t = imageTarget();
     var arr = Array.prototype.slice.call(list || []).filter(isImageFile);
     if(!arr.length){ toast('이미지 파일만 붙일 수 있습니다'); return; }
-    var room = MAX_IMAGES - S.modalImages.length;
+    var room = MAX_IMAGES - t.list.length;
     if(room <= 0){ toast('이미지는 최대 ' + MAX_IMAGES + '장까지입니다'); return; }
     if(arr.length > room){
       toast('이미지는 최대 ' + MAX_IMAGES + '장까지 — ' + room + '장만 넣었습니다');
@@ -1668,8 +1854,8 @@
     arr.forEach(function(f){
       readImageFile(f, function(url){
         if(!url){ toast('이미지를 읽지 못했습니다'); return; }
-        if(S.modalImages.length >= MAX_IMAGES){ toast('이미지는 최대 ' + MAX_IMAGES + '장까지입니다'); return; }
-        S.modalImages.push(url);
+        if(t.list.length >= MAX_IMAGES){ toast('이미지는 최대 ' + MAX_IMAGES + '장까지입니다'); return; }
+        t.list.push(url);
         renderImageThumbs();
       });
     });
@@ -1695,10 +1881,11 @@
   }
 
   function renderImageThumbs(){
-    var grid = $('thumbGrid');
+    var t = imageTarget();
+    var grid = $(t.grid);
     if(!grid) return;
     grid.innerHTML = '';
-    S.modalImages.forEach(function(src, i){
+    t.list.forEach(function(src, i){
       var wrap = document.createElement('div');
       wrap.className = 'mthumb';
       var img = document.createElement('img');
@@ -1707,33 +1894,38 @@
       var del = document.createElement('button');
       del.className = 'mthumb-x';
       del.type = 'button';
-      del.setAttribute('data-img-del', String(i));
+      del.setAttribute(t.attr, String(i));
       del.setAttribute('aria-label', '이미지 ' + (i + 1) + ' 삭제');
       del.textContent = '×';
       wrap.appendChild(img);
       wrap.appendChild(del);
       grid.appendChild(wrap);
     });
-    var cnt = $('imgCount');
-    if(cnt) cnt.textContent = S.modalImages.length + ' / ' + MAX_IMAGES;
-    var pz = $('pasteZone');
-    if(pz) pz.classList.toggle('has', S.modalImages.length > 0);
+    var cnt = $(t.count);
+    if(cnt) cnt.textContent = t.list.length + ' / ' + MAX_IMAGES;
+    var pz = $(t.zone);
+    if(pz) pz.classList.toggle('has', t.list.length > 0);
   }
 
   function deleteImageAt(i){
-    if(!(i >= 0) || i >= S.modalImages.length) return;
-    S.modalImages.splice(i, 1);
+    var t = imageTarget();
+    if(!(i >= 0) || i >= t.list.length) return;
+    t.list.splice(i, 1);
     renderImageThumbs();
   }
 
   /* ============ lightbox ============ */
-  function openLightbox(id, idx){
-    var t = findTrade(id);
-    var imgs = normImages(t && t.images);
+  function openLightboxImages(images, idx){
+    var imgs = normImages(images);
     if(!imgs.length) return;
-    S.lightbox = { id: id, images: imgs, idx: clamp(Math.round(nf(idx)), 0, imgs.length - 1) };
+    S.lightbox = { images: imgs, idx: clamp(Math.round(nf(idx)), 0, imgs.length - 1) };
     renderLightbox();
     $('lightbox').hidden = false;
+  }
+
+  function openLightbox(id, idx){
+    var t = findTrade(id);
+    openLightboxImages(t && t.images, idx);
   }
 
   function renderLightbox(){
@@ -1763,7 +1955,8 @@
   }
 
   /* ============ app state ============ */
-  var S = { dir: 'long', filterStatus: 'all', filterDir: 'all', closingId: null, editId: null, modalDir: 'long', modalLiqManual: false, feeMode: 'taker', modalImages: [], lightbox: null };
+  var S = { dir: 'long', filterStatus: 'all', filterDir: 'all', closingId: null, editId: null, modalDir: 'long', modalLiqManual: false, feeMode: 'taker', modalImages: [], lightbox: null,
+    view: 'journal', scenFilter: 'all', scenEditId: null, scenStance: 'wait', scenImages: [], scenForm: false };
   var P = { pending: null };
   var toastTimer = null;
 
@@ -2171,6 +2364,7 @@
 
   function renderJournal(){
     var trades = loadTrades();
+    $('tradeBadge').textContent = String(trades.length);
 
     var closed = trades.filter(function(t){ return resultOf(t) !== 'open'; });
     var pnls = closed.map(function(t){ var c = tradeCalc(t).exitC; return c ? c.net : 0; });
@@ -2475,6 +2669,7 @@
       renderReasonSelect('');
       RKIND_ORDER.forEach(function(k){ renderReasonList(k, ['']); });
     }
+    S.scenForm = false;
     S.modalImages = normImages(t ? t.images : []);
     renderImageThumbs();
     var pz = $('pasteZone');
@@ -2557,6 +2752,434 @@
     toast(prev ? '기록을 수정했습니다' : '기록을 저장했습니다');
   }
 
+  /* ============ 시나리오 일지 (daily scenario journal) ============ */
+  var SCKEY = 'fj.scen.';
+  var VIEWKEY = 'fj.view';
+  var SCPREF = 'fj.scenpref.';
+  var SC_MEMO_MAX = 2000;
+  var SC_REVIEW_MAX = 1500;
+  var SC_STANCE = ['wait', 'long', 'short', 'entered'];
+  var SC_STANCE_LABEL = { wait: '관망 · 대기', long: '롱 시나리오', short: '숏 시나리오', entered: '진입함' };
+  var WEEK_KO = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function parseDateStr(s){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s == null ? '' : s).trim());
+    if(!m) return null;
+    var y = +m[1], mo = +m[2], da = +m[3];
+    if(mo < 1 || mo > 12 || da < 1 || da > 31) return null;
+    var d = new Date(y, mo - 1, da);
+    if(d.getFullYear() !== y || d.getMonth() !== mo - 1 || d.getDate() !== da) return null;
+    return d;
+  }
+  function dateNum(s){
+    var d = parseDateStr(s);
+    return d ? d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate() : 0;
+  }
+  function weekdayKo(s){
+    var d = parseDateStr(s);
+    return d ? WEEK_KO[d.getDay()] : '';
+  }
+  function fmtTime(ms){
+    if(!ms) return '';
+    var d = new Date(ms);
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function suid(){ return 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  function normalizeScenario(o){
+    var sc = o || {};
+    var st = String(sc.stance == null ? '' : sc.stance);
+    return {
+      id: (sc.id && String(sc.id)) || suid(),
+      date: parseDateStr(sc.date) ? String(sc.date) : todayStr(),
+      symbol: (String(sc.symbol == null ? '' : sc.symbol).trim().toUpperCase().slice(0, 24)) || 'BTCUSDT',
+      stance: SC_STANCE.indexOf(st) >= 0 ? st : 'wait',
+      entry: nf(sc.entry),
+      sl: nf(sc.sl),
+      tp: nf(sc.tp),
+      memo: String(sc.memo == null ? '' : sc.memo).replace(/\r\n/g, '\n').slice(0, SC_MEMO_MAX),
+      review: String(sc.review == null ? '' : sc.review).replace(/\r\n/g, '\n').slice(0, SC_REVIEW_MAX),
+      images: normImages(sc.images),
+      createdAt: nf(sc.createdAt) || Date.now(),
+      updatedAt: nf(sc.updatedAt) || nf(sc.createdAt) || Date.now()
+    };
+  }
+
+  /* 날짜 최신순 → 같은 날은 마지막에 고친 것 먼저 */
+  function loadScenarios(){
+    var out = [];
+    store.keys(SCKEY).forEach(function(k){
+      var raw = store.get(k, null);
+      if(!raw) return;
+      var sc = null;
+      try{ sc = JSON.parse(raw); }catch(e){ return; }
+      if(!sc || typeof sc !== 'object' || !sc.id || !parseDateStr(sc.date)) return;
+      out.push(normalizeScenario(sc));
+    });
+    out.sort(function(a, b){
+      var d = dateNum(b.date) - dateNum(a.date);
+      if(d) return d;
+      return (b.updatedAt || 0) - (a.updatedAt || 0);
+    });
+    return out;
+  }
+  function saveScenario(sc){ return store.set(SCKEY + sc.id, JSON.stringify(sc)); }
+  function removeScenario(id){ store.del(SCKEY + id); }
+  function findScenario(id){
+    var raw = store.get(SCKEY + id, null);
+    if(!raw) return null;
+    try{ return normalizeScenario(JSON.parse(raw)); }catch(e){ return null; }
+  }
+
+  function dayHeadHtml(date, n, today){
+    var h = '<div class="sc-day"><b class="mono">' + esc(date) + '</b><span>' + esc(weekdayKo(date)) + '</span>';
+    if(date === today) h += '<i class="sc-today">오늘</i>';
+    h += '<em>' + n + '건</em></div>';
+    return h;
+  }
+
+  /* 시나리오 카드 — 관심 구간·무효화·목표와 그 거리, 손익비, 메모, 복기, 차트 이미지 */
+  function scenarioCard(sc){
+    var h = '<article class="sc-card ' + sc.stance + '" data-id="' + esc(sc.id) + '">';
+    h += '<div class="sc-head">';
+    h += '<span class="stbadge ' + sc.stance + '">' + esc(SC_STANCE_LABEL[sc.stance]) + '</span>';
+    h += '<span class="sc-sym">' + esc(sc.symbol) + '</span>';
+    h += '<span class="sc-time">' + esc(fmtTime(sc.updatedAt)) + '</span>';
+    h += '</div>';
+
+    var cells = '';
+    if(sc.entry > 0) cells += '<div><span>관심 진입</span><b>' + fmtPx(sc.entry) + '</b></div>';
+    if(sc.sl > 0) cells += '<div><span>무효화</span><b class="sl">' + fmtPx(sc.sl) + '</b></div>';
+    if(sc.tp > 0) cells += '<div><span>목표</span><b class="tp">' + fmtPx(sc.tp) + '</b></div>';
+    if(sc.entry > 0 && sc.sl > 0){
+      var mv = movePct(sc.entry, sc.sl);
+      if(mv !== null) cells += '<div><span>무효화까지</span><b>' + fmtPct(mv, true) + '</b></div>';
+    }
+    if(sc.entry > 0 && sc.tp > 0){
+      var mv2 = movePct(sc.entry, sc.tp);
+      if(mv2 !== null) cells += '<div><span>목표까지</span><b>' + fmtPct(mv2, true) + '</b></div>';
+    }
+    if(sc.entry > 0 && sc.sl > 0 && sc.tp > 0 && Math.abs(sc.entry - sc.sl) > 0){
+      var r = Math.abs(sc.tp - sc.entry) / Math.abs(sc.entry - sc.sl);
+      if(isFinite(r) && r > 0) cells += '<div><span>손익비</span><b class="amber">1 : ' + r.toFixed(2) + '</b></div>';
+    }
+    if(cells) h += '<div class="t-grid sc-grid">' + cells + '</div>';
+
+    if(sc.memo) h += '<div class="t-note">' + esc(sc.memo) + '</div>';
+    if(sc.review) h += '<div class="sc-review"><span>사후 복기</span><div>' + esc(sc.review) + '</div></div>';
+    h += imagesHtml(sc);
+
+    h += '<div class="t-acts">';
+    h += '<button class="b tp" data-act="trade" type="button">이 시나리오로 매매일지 작성</button>';
+    h += '<button class="b ghost" data-act="chart" type="button">차트</button>';
+    h += '<span style="flex:1 1 auto"></span>';
+    h += '<button class="b ghost" data-act="edit" type="button">수정</button>';
+    h += '<button class="b ghost danger" data-act="del" type="button">삭제</button>';
+    h += '</div>';
+    h += '</article>';
+    return h;
+  }
+
+  function renderScenarios(){
+    var all = loadScenarios();
+    var today = todayStr();
+    var c = { wait: 0, long: 0, short: 0, entered: 0, review: 0, today: 0, week: 0 };
+    var t0 = new Date();
+    t0.setHours(0, 0, 0, 0);
+    var cutoff = new Date(t0.getTime() - 6 * 86400000);
+    all.forEach(function(sc){
+      if(c[sc.stance] != null) c[sc.stance]++;
+      if(String(sc.review).trim()) c.review++;
+      if(sc.date === today) c.today++;
+      var d = parseDateStr(sc.date);
+      if(d && d >= cutoff) c.week++;
+    });
+
+    $('scToday').innerHTML = c.today + '<small>건</small>';
+    $('scWeek').innerHTML = c.week + '<small>건</small>';
+    $('scCounts').innerHTML = '<i>관망<b>' + c.wait + '</b></i><i class="w">롱<b>' + c.long + '</b></i>' +
+      '<i class="l">숏<b>' + c.short + '</b></i><i>진입<b>' + c.entered + '</b></i>';
+    $('scReviewCount').innerHTML = c.review + '<small>/' + all.length + '</small>';
+    $('scenBadge').textContent = String(all.length);
+
+    var shown = all.filter(function(sc){
+      return S.scenFilter === 'all' || sc.stance === S.scenFilter;
+    });
+
+    var list = $('scList');
+    if(!all.length){
+      list.innerHTML = '<div class="empty"><b>아직 시나리오가 없습니다</b><span>“+ 시나리오 작성”으로 그날의 관점과 무효화 가격을 먼저 적어 두세요.<br>장이 끝난 뒤 복기를 붙이면 왜 맞고 틀렸는지 남습니다.</span></div>';
+      return;
+    }
+    if(!shown.length){
+      list.innerHTML = '<div class="empty"><b>조건에 맞는 시나리오가 없습니다</b><span>위 스탠스 필터를 바꿔 보세요.</span></div>';
+      return;
+    }
+
+    var perDay = {};
+    shown.forEach(function(sc){ perDay[sc.date] = (perDay[sc.date] || 0) + 1; });
+    var html = '';
+    var last = '';
+    shown.forEach(function(sc){
+      if(sc.date !== last){
+        last = sc.date;
+        html += dayHeadHtml(sc.date, perDay[sc.date], today);
+      }
+      html += scenarioCard(sc);
+    });
+    list.innerHTML = html;
+  }
+
+  function syncScenFilterUI(){
+    Array.prototype.forEach.call($('scStanceFilter').children, function(b){
+      b.classList.toggle('on', b.getAttribute('data-stance') === S.scenFilter);
+    });
+  }
+
+  function setScenStance(st){
+    S.scenStance = SC_STANCE.indexOf(st) >= 0 ? st : 'wait';
+    Array.prototype.forEach.call($('scStances').children, function(b){
+      b.classList.toggle('on', b.getAttribute('data-stance') === S.scenStance);
+    });
+  }
+
+  function markScenSym(){
+    var v = String($('scSymbol').value || '').trim().toUpperCase();
+    Array.prototype.forEach.call($('scSymChips').children, function(b){
+      b.classList.toggle('on', b.getAttribute('data-sym') === v);
+    });
+  }
+
+  function openScenarioModal(id){
+    S.scenEditId = id || null;
+    var sc = id ? findScenario(id) : null;
+    $('scTitle').textContent = sc ? '시나리오 수정' : '새 시나리오';
+    $('scDelete').hidden = !sc;
+    $('scDelete').textContent = '삭제';
+    $('scDelete').removeAttribute('data-armed');
+    if(sc){
+      $('scDate').value = sc.date;
+      $('scSymbol').value = sc.symbol;
+      setScenStance(sc.stance);
+      $('scEntry').value = sc.entry > 0 ? String(sc.entry) : '';
+      $('scSl').value = sc.sl > 0 ? String(sc.sl) : '';
+      $('scTp').value = sc.tp > 0 ? String(sc.tp) : '';
+      $('scMemo').value = sc.memo;
+      $('scReview').value = sc.review;
+    }else{
+      $('scDate').value = todayStr();
+      $('scSymbol').value = String(store.get(SCPREF + 'symbol', 'BTCUSDT') || 'BTCUSDT');
+      setScenStance('wait');
+      $('scEntry').value = '';
+      $('scSl').value = '';
+      $('scTp').value = '';
+      $('scMemo').value = '';
+      $('scReview').value = '';
+    }
+    markScenSym();
+    S.scenImages = normImages(sc ? sc.images : []);
+    S.scenForm = true;
+    renderImageThumbs();
+    var pz = $('scPasteZone');
+    if(pz) pz.classList.remove('drag');
+    $('scModal').hidden = false;
+    /* 모달에서 종목을 고르면 실시간 차트도 그 종목으로 */
+    tvApplySymbol(String($('scSymbol').value || ''));
+    if(typeof setTimeout === 'function') setTimeout(function(){ $('scMemo').focus(); }, 60);
+  }
+
+  function closeScenarioModal(){
+    $('scModal').hidden = true;
+    S.scenEditId = null;
+    S.scenForm = false;
+  }
+
+  function saveScenModal(){
+    var date = String($('scDate').value || '').trim();
+    if(!parseDateStr(date)){ toast('날짜를 2026-12-13 형식으로 넣어 주세요'); return; }
+    var symbol = String($('scSymbol').value || '').trim().toUpperCase();
+    if(!symbol) symbol = 'BTCUSDT';
+    var prev = S.scenEditId ? findScenario(S.scenEditId) : null;
+    var sc = prev || { id: suid(), createdAt: Date.now() };
+    sc.date = date;
+    sc.symbol = symbol.slice(0, 24);
+    sc.stance = S.scenStance;
+    sc.entry = nf($('scEntry').value);
+    sc.sl = nf($('scSl').value);
+    sc.tp = nf($('scTp').value);
+    sc.memo = String($('scMemo').value || '').slice(0, SC_MEMO_MAX);
+    sc.review = String($('scReview').value || '').slice(0, SC_REVIEW_MAX);
+    sc.images = normImages(S.scenImages);
+    sc.updatedAt = Date.now();
+    if(!saveScenario(sc)){
+      toast('저장 공간이 부족합니다 — 이미지를 줄이거나 오래된 시나리오를 지운 뒤 다시 저장해 주세요');
+      return;
+    }
+    store.set(SCPREF + 'symbol', sc.symbol);
+    if(!prev){ S.scenFilter = 'all'; syncScenFilterUI(); }
+    closeScenarioModal();
+    renderScenarios();
+    toast(prev ? '시나리오를 수정했습니다' : '시나리오를 저장했습니다');
+  }
+
+  /* 스탠스가 애매하면 가격으로 방향을 추정한다 (숏 시나리오면 무효화가 진입가 위) */
+  function scenDir(sc){
+    if(sc.stance === 'short') return 'short';
+    if(sc.stance === 'long') return 'long';
+    if(sc.entry > 0 && sc.sl > 0) return sc.sl < sc.entry ? 'long' : 'short';
+    if(sc.entry > 0 && sc.tp > 0) return sc.tp > sc.entry ? 'long' : 'short';
+    return 'long';
+  }
+
+  /* 시나리오 카드 → 매매일지 작성: 종목·방향·진입/SL/TP를 그대로 채운다 */
+  function prefillTradeFromScenario(sc){
+    openModal(null);
+    $('mSymbol').value = sc.symbol;
+    setModalDir(scenDir(sc));
+    $('mEntry').value = sc.entry > 0 ? String(sc.entry) : '';
+    $('mSl').value = sc.sl > 0 ? String(sc.sl) : '';
+    $('mTp').value = sc.tp > 0 ? String(sc.tp) : '';
+    syncModalPct('mSl');
+    syncModalPct('mTp');
+    markModalLev();
+    refreshModal();
+    tvApplySymbol(sc.symbol);
+    toast('시나리오의 종목·방향·가격을 채웠습니다');
+  }
+
+  function setView(view, quiet){
+    var v = view === 'scenario' ? 'scenario' : 'journal';
+    S.view = v;
+    $('panel-journal').hidden = v !== 'journal';
+    $('panel-scenario').hidden = v !== 'scenario';
+    Array.prototype.forEach.call($('viewSeg').querySelectorAll('.seg-btn'), function(b){
+      var on = b.getAttribute('data-view') === v;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var ind = $('segInd');
+    if(ind) ind.classList.toggle('right', v === 'scenario');
+    store.set(VIEWKEY, v);
+    if(v === 'scenario') renderScenarios();
+    /* 숨은 화면에서 그려진 위젯은 크기가 0으로 남을 수 있으니 돌아올 때 한 번 다시 그린다 */
+    if(v === 'journal' && !quiet && tvState.mode === 'ready' && tvExpanded()) tvRender();
+    if(!quiet && typeof window.scrollTo === 'function'){
+      try{ window.scrollTo(0, 0); }catch(e){}
+    }
+  }
+
+  function bindScenario(){
+    $('viewSeg').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-view]');
+      if(!b) return;
+      setView(b.getAttribute('data-view'));
+    });
+    $('scAddBtn').addEventListener('click', function(){ openScenarioModal(null); });
+    $('scJsonBtn').addEventListener('click', exportJson);
+    $('scStanceFilter').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-stance]');
+      if(!b) return;
+      S.scenFilter = b.getAttribute('data-stance');
+      syncScenFilterUI();
+      renderScenarios();
+    });
+
+    $('scList').addEventListener('click', function(e){
+      var btn = e.target.closest('button[data-act]');
+      if(!btn || btn.disabled) return;
+      var card = btn.closest('.sc-card');
+      if(!card) return;
+      var id = card.getAttribute('data-id');
+      var act = btn.getAttribute('data-act');
+      var sc = findScenario(id);
+      if(!sc) return;
+      if(act === 'chart'){
+        /* 차트는 매매일지 화면에 있으니 그 화면으로 넘어가 그 종목을 띄운다 */
+        setView('journal', true);
+        showChartFor(sc.symbol);
+      }
+      else if(act === 'trade'){ prefillTradeFromScenario(sc); }
+      else if(act === 'edit'){ openScenarioModal(id); }
+      else if(act === 'img'){ openLightboxImages(sc.images, parseInt(btn.getAttribute('data-idx'), 10) || 0); }
+      else if(act === 'del'){
+        if(btn.getAttribute('data-armed') === '1'){
+          removeScenario(id);
+          renderScenarios();
+          toast('시나리오를 삭제했습니다');
+        }else{
+          btn.setAttribute('data-armed', '1');
+          btn.textContent = '정말 삭제?';
+        }
+      }
+    });
+
+    $('scModal').addEventListener('click', function(e){
+      if(e.target === $('scModal')) closeScenarioModal();
+    });
+    $('scClose').addEventListener('click', closeScenarioModal);
+    $('scCancel').addEventListener('click', closeScenarioModal);
+    $('scSave').addEventListener('click', saveScenModal);
+    $('scDelete').addEventListener('click', function(){
+      var btn = $('scDelete');
+      if(!S.scenEditId) return;
+      if(btn.getAttribute('data-armed') === '1'){
+        removeScenario(S.scenEditId);
+        closeScenarioModal();
+        renderScenarios();
+        toast('시나리오를 삭제했습니다');
+      }else{
+        btn.setAttribute('data-armed', '1');
+        btn.textContent = '정말 삭제?';
+      }
+    });
+    $('scStances').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-stance]');
+      if(!b) return;
+      setScenStance(b.getAttribute('data-stance'));
+    });
+    $('scSymChips').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-sym]');
+      if(!b) return;
+      $('scSymbol').value = b.getAttribute('data-sym');
+      markScenSym();
+      tvApplySymbol($('scSymbol').value);
+    });
+    $('scSymbol').addEventListener('input', markScenSym);
+    $('scSymbol').addEventListener('change', function(){
+      markScenSym();
+      tvApplySymbol($('scSymbol').value);
+    });
+
+    /* 차트 이미지: 매매일지 모달과 같은 함수, 대상만 시나리오 모달 */
+    var pz = $('scPasteZone');
+    pz.addEventListener('click', function(){ $('scImgInput').click(); });
+    pz.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('scImgInput').click(); }
+    });
+    pz.addEventListener('dragover', function(e){ e.preventDefault(); pz.classList.add('drag'); });
+    pz.addEventListener('dragleave', function(){ pz.classList.remove('drag'); });
+    pz.addEventListener('drop', function(e){
+      e.preventDefault();
+      pz.classList.remove('drag');
+      var dt = e.dataTransfer;
+      if(dt && dt.files) addImageFiles(dt.files);
+    });
+    $('scImgInput').addEventListener('change', function(e){
+      addImageFiles(e.target.files);
+      e.target.value = '';
+    });
+    $('scThumbGrid').addEventListener('click', function(e){
+      var b = e.target.closest('button[data-sc-img-del]');
+      if(!b) return;
+      deleteImageAt(parseInt(b.getAttribute('data-sc-img-del'), 10));
+    });
+  }
+
   /* ============ export / import ============ */
   function downloadBlob(text, filename, mime){
     var blob = new Blob([text], { type: mime + ';charset=utf-8' });
@@ -2622,13 +3245,15 @@
   }
   function exportJson(){
     var trades = loadTrades();
+    var scenarios = loadScenarios();
     var settings = {};
     ['symbol', 'lev', 'feePct', 'mmr', 'seed', 'feeMode'].forEach(function(k){
       settings[k] = store.get(CKEY + k, null);
     });
-    var data = { app: 'futures-journal', version: 3, exportedAt: new Date().toISOString(), settings: settings, presets: { entryReasons: customPresets() }, trades: trades };
+    var data = { app: 'futures-journal', version: 4, exportedAt: new Date().toISOString(), settings: settings,
+      presets: { entryReasons: customPresets() }, trades: trades, scenarios: scenarios };
     downloadBlob(JSON.stringify(data, null, 2), 'futures-journal-backup-' + stamp() + '.json', 'application/json');
-    toast(trades.length + '건 · JSON 백업을 내보냈습니다');
+    toast(trades.length + '건 · 시나리오 ' + scenarios.length + '건 · JSON 백업을 내보냈습니다');
   }
 
   function normalizeTrade(t){
@@ -2666,8 +3291,10 @@
   function showImportBar(){
     var p = P.pending;
     if(!p){ $('importBar').hidden = true; return; }
+    var nSc = p.scenarios ? p.scenarios.length : 0;
     $('impName').textContent = p.name || 'selection.json';
     $('impMeta').textContent = p.trades.length + '건' +
+      (nSc ? ' · 시나리오 ' + nSc + '건' : '') +
       (p.presets && p.presets.length ? ' · 진입근거 프리셋 ' + p.presets.length + '개' : '') +
       ' · 병합은 기존 기록을 유지하고, 덮어쓰기는 기존 기록을 모두 지웁니다';
     $('importBar').hidden = false;
@@ -2694,6 +3321,26 @@
         failed++;
       }
     });
+
+    /* 시나리오도 함께 복원한다 (예전 백업에는 scenarios가 없다) */
+    var existingSc = {};
+    if(mode === 'merge'){
+      loadScenarios().forEach(function(s){ existingSc[s.id] = true; });
+    }else{
+      store.keys(SCKEY).forEach(function(k){ store.del(k); });
+    }
+    var addedSc = 0;
+    var failedSc = 0;
+    (p.scenarios || []).forEach(function(s){
+      if(mode === 'merge' && existingSc[s.id]) return;
+      if(saveScenario(s)){
+        existingSc[s.id] = true;
+        addedSc++;
+      }else{
+        failedSc++;
+      }
+    });
+
     if(mode === 'replace' && p.settings){
       Object.keys(p.settings).forEach(function(k){
         if(p.settings[k] !== null && p.settings[k] !== undefined) store.set(CKEY + k, String(p.settings[k]));
@@ -2713,7 +3360,10 @@
     $('importBar').hidden = true;
     $('importInput').value = '';
     renderJournal();
-    toast((mode === 'merge' ? '병합 완료 · ' : '덮어쓰기 완료 · ') + added + '건' + (failed ? ' · ' + failed + '건은 저장 공간 부족' : ''));
+    renderScenarios();
+    toast((mode === 'merge' ? '병합 완료 · ' : '덮어쓰기 완료 · ') + added + '건' +
+      (addedSc ? ' · 시나리오 ' + addedSc + '건' : '') +
+      ((failed || failedSc) ? ' · ' + (failed + failedSc) + '건은 저장 공간 부족' : ''));
   }
 
   /* ============ events ============ */
@@ -2917,18 +3567,29 @@
         try{ data = JSON.parse(String(reader.result)); }
         catch(err){ toast('JSON 파일을 읽을 수 없습니다'); e.target.value = ''; return; }
         var list = null;
-        if(Object.prototype.toString.call(data) === '[object Array]') list = data;
-        else if(data && Object.prototype.toString.call(data.trades) === '[object Array]') list = data.trades;
-        if(!list){ toast('매매일지 JSON 형식이 아닙니다'); e.target.value = ''; return; }
+        var scenList = null;
+        if(Object.prototype.toString.call(data) === '[object Array]'){
+          list = data;
+        }else if(data && typeof data === 'object'){
+          if(Object.prototype.toString.call(data.trades) === '[object Array]') list = data.trades;
+          if(Object.prototype.toString.call(data.scenarios) === '[object Array]') scenList = data.scenarios;
+        }
+        if(!list && !scenList){ toast('매매일지 JSON 형식이 아닙니다'); e.target.value = ''; return; }
         var clean = [];
-        list.forEach(function(t){
+        (list || []).forEach(function(t){
           if(!t || typeof t !== 'object') return;
           if(!(nf(t.entry) > 0) || !(nf(t.margin) > 0)) return;
           clean.push(normalizeTrade(t));
         });
-        if(!clean.length){ toast('가져올 기록이 없습니다'); e.target.value = ''; return; }
+        var cleanSc = [];
+        (scenList || []).forEach(function(s){
+          if(!s || typeof s !== 'object') return;
+          cleanSc.push(normalizeScenario(s));
+        });
+        if(!clean.length && !cleanSc.length){ toast('가져올 기록이 없습니다'); e.target.value = ''; return; }
         P.pending = {
           trades: clean,
+          scenarios: cleanSc,
           settings: (!Array.isArray(data) && data.settings) ? data.settings : null,
           presets: (!Array.isArray(data) && data.presets && Array.isArray(data.presets.entryReasons)) ? data.presets.entryReasons : null,
           name: file.name
@@ -2978,7 +3639,7 @@
       deleteImageAt(parseInt(b.getAttribute('data-img-del'), 10));
     });
     window.addEventListener('paste', function(e){
-      if($('modal').hidden) return;
+      if($('modal').hidden && $('scModal').hidden) return;
       var files = clipboardImageFiles(e.clipboardData);
       if(!files.length) return;
       e.preventDefault();
@@ -3086,6 +3747,7 @@
         return;
       }
       if(e.key === 'Escape' && !$('modal').hidden) closeModal();
+      if(e.key === 'Escape' && !$('scModal').hidden) closeScenarioModal();
     });
   }
 
@@ -3093,8 +3755,11 @@
   function boot(){
     restoreSettings();
     renderJournal();
+    setView(store.get(VIEWKEY, 'journal'), true);
+    renderScenarios();
     bindSettings();
     bindJournal();
+    bindScenario();
     restoreChart();
     bindChart();
   }
